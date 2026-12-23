@@ -1,0 +1,52 @@
+public class Main {
+    public static void main(String[] args) {
+        Artist weeknd = new Artist("The Weeknd", "r&b", 2010);
+        Artist drake = new Artist("Drake", "hip-hop", 2006);
+        Song s1 = new Song("Blinding Lights", weeknd, 200);
+        Song s2 = new Song("Starboy", weeknd, 230);
+        Song s3 = new Song("God's Plan", drake, 199);
+        Song s4 = new Song("Rakhymzhan", drake, 150);
+        System.out.println("Artists:");
+        System.out.println("  " + weeknd);
+        System.out.println("  " + drake);
+        System.out.println("Same artist object for s1 and s2: " + (s1.getArtist() == s2.getArtist()));
+        System.out.println();
+        Artist badArtist = new Artist("", null, 1500);
+        Song badSong = new Song("  ", null, -10);
+        System.out.println("Invalid artist -> " + badArtist);
+        System.out.println("Invalid song   -> " + badSong);
+        System.out.println();
+        Playlist rp1 = new Playlist("Rakhymzhan's Playlist 1", 5);
+        Playlist rp2 = new Playlist("Rakhymzhan's Playlist 2", 5);
+        rp1.add(s1);
+        rp1.add(s2);
+        rp1.add(s3);
+        rp2.add(s3);
+        rp2.add(s4);
+        rp1.playAll();
+        rp1.playAll();
+        rp1.playAll();
+        rp2.playAll();
+        s1.like();
+        s1.like();
+        s3.like();
+        rp1.printReport();
+        rp2.printReport();
+        System.out.println();
+        System.out.println("Shared song: " + s3.getTitle());
+        System.out.println("  plays in Playlist 1: " + rp1.get(2).getPlays());
+        System.out.println("  plays in Playlist 2: " + rp2.get(0).getPlays());
+        System.out.println("  same object: " + (rp1.get(2) == rp2.get(0)));
+        System.out.println();
+        System.out.println("moveUp(2) in Playlist 1: " + rp1.moveUp(2));
+        System.out.println("Removed: " + rp1.remove(0).getTitle());
+        rp1.printReport();
+        System.out.println("Most played in Playlist 1: " + rp1.mostPlayed());
+        System.out.println();
+        Song[] copy = rp1.getSongs();
+        copy[0] = null;
+        System.out.println("Changed copy[0] to null");
+        System.out.println("  playlist still has: " + rp1.get(0).getTitle());
+        System.out.println("  count is still: " + rp1.getCount());
+    }
+}
