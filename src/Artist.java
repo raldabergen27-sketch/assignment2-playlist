@@ -1,0 +1,36 @@
+public class Artist{
+    private final String name;
+    private final String genre;
+    private final int debutYear;
+    public Artist(String name, String genre, int debutYear) {
+        if (name == null || name.isBlank()) {
+            this.name = "Unknown artist";
+        }
+        else this.name = name;
+        if (debutYear >= 1900 && debutYear <= 2026) {
+            this.debutYear = debutYear;
+        }
+        else this.debutYear = 0;
+        if (genre == null || genre.isBlank()) {
+            this.genre = "other";
+        }
+        else this.genre = genre;
+    }
+    public String getName() {return name;}
+    public String getGenre() {return genre;}
+    public int getDebutYear() {return debutYear;}
+    public boolean isActiveIn(int year) {
+        if (debutYear <= year && debutYear != 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String toString() {
+        if (debutYear == 0) {
+            return name + " (" + genre + ")";
+        }
+        return name + " (" + genre + ", since " + debutYear + ")";
+    }
+}
